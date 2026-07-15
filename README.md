@@ -8,7 +8,7 @@ Arduino control code for a prototype gas pressure controller based on the NYSCF 
 - Read pressure through a configurable analog pressure sensor input.
 - Drive CO2, O2, and N2 proportional valves with PWM outputs through the required filter/amplifier hardware.
 
-## Hardware Assumptions
+## Hardware 
 
 | Function | Part / interface | Arduino connection |
 | --- | --- | --- |
