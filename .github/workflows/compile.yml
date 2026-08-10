@@ -1,0 +1,25 @@
+name: Compile Arduino sketch
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  uno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install board core and sensor library
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install "Sensirion I2C SCD4x"
+      - name: Compile for Arduino Uno
+        run: >-
+          arduino-cli compile
+          --fqbn arduino:avr:uno
+          nyscf_gas_pressure_regulator
